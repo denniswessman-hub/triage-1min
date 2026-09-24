@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102638">
+  <meta name="description" content="Ett fristående övningsutkast för stegvis masskadetriage utifrån Socialstyrelsens modell. En person i taget, även utan uppkoppling.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Triage 1 min">
+  <title>Triage 1 min · Övningsutkast</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#assessment">Till bedömningen</a>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Triage 1 min, startsida"><span class="brand-mark" aria-hidden="true">1</span><span>Triage <strong>1 min</strong></span></a>
+    <span class="version">UTKAST 0.1</span>
+  </div></header>
+  <div class="draft-note">För övning. Ej validerat för skarp insats.</div>
+  <main class="shell">
+    <section class="context" aria-label="Användningsområde">
+      <p class="eyebrow">MASSKADETRIAGE</p>
+      <h1>En person i taget.</h1>
+      <p>Vid större händelser där resurserna inte räcker till. Följ medicinsk ledning och lokala rutiner.</p>
+    </section>
+    <div class="workspace">
+      <section class="assessment" id="assessment" aria-label="Individuell bedömning">
+        <div class="personbar"><strong id="person">Person 1</strong><span id="time-hint">Cirka 1 minut per bedömning</span></div>
+        <div class="progress" id="progress" aria-label="Bedömningens steg"></div>
+        <div id="screen"></div>
+        <div class="resetbar"><button id="reset-person" class="text-button" type="button">Börja om samma person</button><button id="next-early" class="text-button" type="button">Nästa person →</button></div>
+      </section>
+      <aside class="reference">
+        <details class="reference-block" open>
+          <summary>Sållning · vem undersöks först?</summary>
+          <ol class="sorting">
+            <li><span class="order">1</span><div><strong>Ingen respons</strong><span>Undersöks först</span></div></li>
+            <li><span class="order">2</span><div><strong>Rör sig / vinkar</strong><span>Undersöks som andra grupp</span></div></li>
+            <li><span class="order">3</span><div><strong>Kan gå</strong><span>Undersöks sist</span></div></li>
+          </ol>
+          <p class="small">Alla bedöms individuellt. Att kunna gå ger inte automatiskt grön kategori.</p>
+        </details>
+        <details class="reference-block">
+          <summary>Modell, ansvar och källor</summary>
+          <div class="details-body">
+            <p>Fristående digitalt utkast baserat på Socialstyrelsens modell <em>Nationellt system för prehospitalt masskadetriage</em>, publicerad 1 december 2025.</p>
+            <p>Modellen riktar sig främst till sjukvård och rekommenderas även för polis, räddningstjänst och Försvarsmakten. Utbildning och medicinsk ledning behövs.</p>
+            <p><strong>Medicinskt ansvarig beslutar om användningen av Avvakta och Livlös.</strong> Appen fattar inga beslut om att avstå från HLR eller annan vård.</p>
+            <p>Cirka en minut är modellens riktmärke, ingen automatisk tidsgräns. Åtgärder utförs utifrån kompetens, lättillgänglig utrustning och gällande inriktning.</p>
+            <p>Kemiska händelser och tryck i folkmassor kräver särskild bedömning. Den här prototypen innehåller inte separata flöden för dessa situationer.</p>
+            <ul class="source-links">
+              <li><a href="https://www.socialstyrelsen.se/publikationer/nationellt-system-for-prehospitalt-masskadetriage-2025-12-9944/" target="_blank" rel="noopener noreferrer">Socialstyrelsens publikationssida ↗</a></li>
+              <li><a href="https://www.socialstyrelsen.se/contentassets/8119993936674824b2bec652893349e7/2025-12-9944.pdf" target="_blank" rel="noopener noreferrer">Originalmodellen (PDF) ↗</a></li>
+              <li><a href="https://www.socialstyrelsen.se/contentassets/8119993936674824b2bec652893349e7/2025-12-9944-nationellt-masskadetriage.pptx" target="_blank" rel="noopener noreferrer">Utbildningsmaterial med talarmanus ↗</a></li>
+            </ul>
+            <p class="small">Kontrollerat 24 september 2026. Underlag: bild 4–5, 9–16 och talarmanus. Appen är inte framtagen eller godkänd av Socialstyrelsen.</p>
+          </div>
+        </details>
+        <details class="reference-block">
+          <summary>Lägg på hemskärmen & använd offline</summary>
+          <div class="details-body"><p><strong>iPhone:</strong> öppna länken i Safari, välj Dela och Lägg till på hemskärmen.</p><p><strong>Android:</strong> öppna i Chrome och välj Installera app eller Lägg till på startskärmen i menyn.</p><p>Öppna först med internet och invänta ”Redo för offline”. Prova sedan med flygplansläge. Telefonens tjänsteinställningar kan begränsa installation.</p><p>Källänkar kräver internet. Sparad appversion uppdateras vid nästa uppkopplade besök. Om en ny version väntar används den när alla appfönster har stängts och appen öppnas igen.</p></div>
+        </details>
+        <p class="privacy">Inga namn, personnummer eller bedömningar sparas. Nästa person tömmer svaren. Omladdning börjar på person 1.</p>
+      </aside>
+    </div>
+    <footer><span id="offline-status" role="status">Förbereder offline…</span><span>v0.1.0 · 2026-09-24</span></footer>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title">Töm den här bedömningen?</h2><p id="reset-copy"></p><div class="dialog-actions"><button value="cancel" class="secondary">Behåll svaren</button><button value="confirm" class="primary">Töm och fortsätt</button></div></form></dialog>
+  <noscript><p class="no-js">Appen behöver JavaScript för bedömningsflödet. Använd <a href="https://www.socialstyrelsen.se/contentassets/8119993936674824b2bec652893349e7/2025-12-9944.pdf">Socialstyrelsens originalmodell</a>.</p></noscript>
+</body>
+</html>
