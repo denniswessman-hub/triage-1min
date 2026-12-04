@@ -13,8 +13,10 @@ const categories = {
 };
 
 function setProgress(index) {
-  document.querySelector('#progress').innerHTML = Array.from({ length: 6 }, (_, i) => `<span class="${i < index ? 'done' : i === index ? 'active' : ''}"></span>`).join('');
-  document.querySelector('#progress').setAttribute('aria-label', index === 6 ? 'Bedömning genomförd' : `Steg ${index + 1} av högst 6`);
+  const progress = document.querySelector('#progress');
+  progress.innerHTML = Array.from({ length: 6 }, (_, i) => `<span class="${i < index ? 'done' : i === index ? 'active' : ''}"></span>`).join('');
+  progress.setAttribute('aria-valuenow', index);
+  progress.setAttribute('aria-valuetext', index === 6 ? 'Bedömning genomförd' : `Steg ${index + 1} av högst 6`);
 }
 function render(focus = true) {
   document.querySelector('#person').textContent = `Person ${state.number}`;

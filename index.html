@@ -17,7 +17,7 @@
 <body>
   <a class="skip" href="#assessment">Till bedömningen</a>
   <header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="./" aria-label="Triage 1 min, startsida"><span class="brand-mark" aria-hidden="true">1</span><span>Triage <strong>1 min</strong></span></a>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">1</span><span>Triage <strong>1 min</strong></span></a>
     <span class="version">UTKAST 0.1</span>
   </div></header>
   <div class="draft-note">För övning. Ej validerat för skarp insats.</div>
@@ -28,9 +28,9 @@
       <p>Vid större händelser där resurserna inte räcker till. Följ medicinsk ledning och lokala rutiner.</p>
     </section>
     <div class="workspace">
-      <section class="assessment" id="assessment" aria-label="Individuell bedömning">
+      <section class="assessment" id="assessment" aria-label="Individuell bedömning" tabindex="-1">
         <div class="personbar"><strong id="person">Person 1</strong><span id="time-hint">Cirka 1 minut per bedömning</span></div>
-        <div class="progress" id="progress" aria-label="Bedömningens steg"></div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Bedömningens steg" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"></div>
         <div id="screen"></div>
         <div class="resetbar"><button id="reset-person" class="text-button" type="button">Börja om samma person</button><button id="next-early" class="text-button" type="button">Nästa person →</button></div>
       </section>

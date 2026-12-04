@@ -1,4 +1,4 @@
-const CACHE = 'triage-1min-v0.1.0';
+const CACHE = 'triage-1min-v0.1.1';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './model.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   // A new version waits until existing app windows close, keeping each flow consistent.
